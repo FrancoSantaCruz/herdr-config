@@ -42,8 +42,9 @@ En Linux/macOS, `clawd` y `coach` se apagan solos (el coach oculta su bloque de 
    "statusLine": { "type": "command", "command": "python3 ~/.claude/statusline.py" }
    ```
 
-   El primer **Sync** copia `claude/statusline.py` a `~/.claude/` si no existe
-   (o copialo a mano: `cp claude/statusline.py ~/.claude/`).
+   La barra (`my-status`) copia `claude/statusline.py` a `~/.claude/` al arrancar si no existe.
+   Si Claude Code se configura antes de abrir Herdr, copialo a mano:
+   `mkdir -p ~/.claude && cp ~/.config/herdr-app/claude/statusline.py ~/.claude/`.
 
 ## Sincronizar
 

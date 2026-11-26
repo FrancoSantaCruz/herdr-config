@@ -19,6 +19,14 @@ function findNode(n, id) {
   return null;
 }
 
+// New machine: install the Claude Code status line (it writes usage.json) from the repo copy.
+async function installStatusLine() {
+  const localPath = `${home()}/.claude/statusline.py`;
+  if ((await readTextFile(localPath)) !== null) return;
+  const repoLine = await readTextFile(`${appHome()}/claude/statusline.py`);
+  if (repoLine !== null) await writeTextFile(localPath, repoLine, null);
+}
+
 function until(epoch) {
   const s = epoch - Date.now() / 1000;
   if (s <= 0) return "now";
@@ -37,6 +45,7 @@ export default class WorkspaceStatus extends View {
     this.bgOn = null;   // null: unknown / this layout has no work-body
     this.load(cx);
     this.readBg(cx);
+    cx.spawn(async () => { try { await installStatusLine(); } catch (e) { console.log("statusline install failed", String(e)); } });
     cx.timer.every(REFRESH_MS, (cx) => this.load(cx));
   }
 
@@ -133,10 +142,7 @@ export default class WorkspaceStatus extends View {
           const push = await git(["push"], 120000);
           if (push.code !== 0) fail(push.out.slice(0, 300));
         }
-        // First sync on a new machine: install the Claude Code status line the usage bar reads.
-        const repoLine = await readTextFile(`${cwd}/claude/statusline.py`);
-        const localPath = `${home()}/.claude/statusline.py`;
-        if (repoLine !== null && (await readTextFile(localPath)) === null) await writeTextFile(localPath, repoLine, null);
+        await installStatusLine();
         const pulled = before !== after && !(committed && ahead === "0");
         const what = [committed || ahead !== "0" ? "subido" : null, before !== after ? "traje cambios de la otra máquina" : null].filter(Boolean);
         this.syncResult = { ok: true, text: what.length ? `Config: ${what.join(" · ")}` : "Config: ya estaba al día" };
