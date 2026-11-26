@@ -1,0 +1,37 @@
+# Whitelist: only my own config is synced. Herdr rewrites the rest on every
+# start (AGENTS.md, *.d.ts, shipped mods/layouts) or it is per machine
+# (view.json, window.json, shared.json, layouts/.state/, telemetry).
+/*
+!/.gitignore
+!/.gitattributes
+!/README.md
+!/AGENTS.local.md
+!/keys.json
+!/settings.json
+!/backgrounds/
+!/claude/
+
+!/layouts/
+/layouts/*
+!/layouts/clawd.json
+
+!/themes/
+/themes/*
+!/themes/atom-one-dark.json
+
+!/mods/
+/mods/*
+!/mods/clawd/
+!/mods/coach/
+!/mods/file-viewer/
+!/mods/my-chrome/
+!/mods/my-files/
+!/mods/my-status/
+!/mods/my-tabs/
+/mods/*/gpui-kit.d.ts
+/mods/*/jsconfig.json
+/mods/*/__pycache__/
+
+# Old collages: kept on disk, not synced
+/backgrounds/collage-v3.jpg
+/backgrounds/collage-v4.jpg

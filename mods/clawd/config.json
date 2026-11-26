@@ -1,0 +1,11 @@
+{
+  "mic": "Microphone (4- GM300)",
+  "language": "auto",
+  "prompt": "Talking to Claude Code about Clawd, the Herdr mod. Words: Clawd, Claude, Herdr, hc, mod, git, commit, pull request, refactor, TypeScript, npm.",
+  "send": true,
+  "ffmpeg": "%LOCALAPPDATA%\\Microsoft\\WinGet\\Packages\\Gyan.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe\\ffmpeg-9.0.2-full_build\\bin\\ffmpeg.exe",
+  "whisper": "~\\.local\\whisper\\bin12\\Release\\whisper-cli.exe",
+  "server": "~\\.local\\whisper\\bin12\\Release\\whisper-server.exe",
+  "port": 8178,
+  "model": "~\\.local\\whisper\\models\\ggml-large-v3-turbo-q5_0.bin"
+}
